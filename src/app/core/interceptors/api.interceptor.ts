@@ -13,14 +13,7 @@ export class ApiInterceptor implements HttpInterceptor {
     req: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
-    const hostname = window.location.hostname;
-
-    const API_BASE_URL = `http://${hostname}:8000/api`;
-
-    const apiReq = req.clone({
-      url: `${API_BASE_URL}${req.url}`,
-    });
-
+    const apiReq = req.clone({ url: `https://api.realworld.io/api${req.url}` });
     return next.handle(apiReq);
   }
 }
